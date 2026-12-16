@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">SAIED healthcare heart mark</title>
+  <defs>
+    <linearGradient id="heart" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop stop-color="#0878d1"/>
+      <stop offset=".55" stop-color="#063b82"/>
+      <stop offset="1" stop-color="#00b88a"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 88 15 55C-7 33 9 9 30 12c10 1 16 7 20 15 5-8 11-14 21-15 22-2 36 22 15 43L50 88Z" fill="none" stroke="url(#heart)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M40 28h20v15h15v20H60v15H40V63H25V43h15V28Z" fill="url(#heart)"/>
+  <path d="M12 54h20l7-9 7 18 8-27 8 26 7-8h17" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

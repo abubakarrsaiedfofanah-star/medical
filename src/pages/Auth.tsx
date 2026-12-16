@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowRight, HeartPulse, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { authService } from '../features/authentication/authService';
 import { portalHomePath, selectablePortalRoles } from '../features/authentication/portalAccess';
+import BrandLogo from '../components/BrandLogo';
 
 type AuthMode = 'login' | 'register' | 'reset';
 
@@ -23,7 +24,6 @@ export default function Auth() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [assignedRole, setAssignedRole] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [recoveryReady, setRecoveryReady] = useState(false);
   const requestedRole = params.get('role');
@@ -49,7 +49,6 @@ export default function Auth() {
     setMode(nextMode);
     setError('');
     setNotice('');
-    setAssignedRole('');
     setPassword('');
     setConfirmPassword('');
     if (requestedRole === 'admin') setRole(nextMode === 'login' ? 'admin' : 'patient');
@@ -61,7 +60,6 @@ export default function Auth() {
     if (submitting) return;
     setError('');
     setNotice('');
-    setAssignedRole('');
 
     if (mode === 'reset' && recoveryReady) {
       if (password !== confirmPassword) {
@@ -104,18 +102,13 @@ export default function Auth() {
       if (!user) throw new Error('No authenticated account was returned.');
 
       if (mode === 'register' && user.role !== role) {
-        setAssignedRole(user.role);
-        setNotice(`Your account is assigned to the ${user.role} portal. Access to the ${role} portal requires approval.`);
-        return;
-      }
-      if (mode === 'login' && user.role !== role) {
-        setAssignedRole(user.role);
-        setError(`This account is assigned to the ${user.role} portal. You can only open your assigned portal.`);
+        navigate(portalHomePath(user.role), { replace: true });
         return;
       }
 
       const roleDestination = portalHomePath(user.role);
-      navigate(safeDestination || roleDestination, { replace: true });
+      const assignedDestination = !requestedRole || requestedRole === user.role ? safeDestination : '';
+      navigate(assignedDestination || roleDestination, { replace: true });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'We could not complete this request. Check the details and try again.');
     } finally {
@@ -129,7 +122,7 @@ export default function Auth() {
     <main className="auth-page">
       <section className="auth-art">
         <Link className="logo auth-logo" to="/">
-          <span className="logo-mark"><HeartPulse size={20} /></span>
+          <BrandLogo />
           <span>SAIED<small>CONNECTED CARE</small></span>
         </Link>
         <div className="auth-art-copy">
@@ -151,7 +144,7 @@ export default function Auth() {
                 ? 'Create your account and select the workspace you need.'
                 : mode === 'reset'
                   ? isRecovery ? 'Choose a new password for your SAIED account.' : 'Enter your account email and we’ll send a secure reset link.'
-                  : 'Choose your portal and sign in to your assigned workspace.'}
+              : 'Sign in and SAIED will open your assigned dashboard.'}
           </p>
 
           {mode !== 'reset' ? (
@@ -168,13 +161,12 @@ export default function Auth() {
             {!isRecovery && <label>Email address<input autoComplete="email" required type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>}
             {(mode !== 'reset' || isRecovery) && <label>{isRecovery ? 'New password' : 'Password'}<input autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={8} type="password" value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>}
             {(mode === 'register' || isRecovery) && <label>Confirm password<input autoComplete="new-password" required minLength={8} type="password" value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} placeholder="Repeat your password" /></label>}
-            {mode !== 'reset' && !roleLocked && <label>Portal<select value={role} onChange={event => setRole(event.target.value)}>{selectablePortalRoles.map(option => <option value={option} key={option}>{titleCase(option)}</option>)}</select></label>}
+            {mode === 'register' && !roleLocked && <label>Portal<select value={role} onChange={event => setRole(event.target.value)}>{selectablePortalRoles.map(option => <option value={option} key={option}>{titleCase(option)}</option>)}</select></label>}
             {mode === 'register' && role !== 'patient' && <p className="auth-portal-note">Clinical and organization access requires verification. Selecting a portal does not grant that role.</p>}
             {mode === 'login' && <button className="auth-forgot" type="button" onClick={() => changeMode('reset')}>Forgot password?</button>}
             {error && <p className="form-error" role="alert">{error}</p>}
             {notice && <p className="auth-success" role="status">{notice}</p>}
-            {assignedRole && <Link className="red-btn auth-submit assigned-portal-link" to={portalHomePath(assignedRole)}>Continue to {titleCase(assignedRole)} portal <ArrowRight size={18} /></Link>}
-            {!assignedRole && <button className="red-btn auth-submit" type="submit" disabled={submitting}>{submitting ? 'Please wait…' : mode === 'register' ? 'Create account' : mode === 'reset' && !isRecovery ? 'Send reset link' : mode === 'reset' ? 'Update password' : 'Sign in'} <ArrowRight size={18} /></button>}
+            <button className="red-btn auth-submit" type="submit" disabled={submitting}>{submitting ? 'Please wait…' : mode === 'register' ? 'Create account' : mode === 'reset' && !isRecovery ? 'Send reset link' : mode === 'reset' ? 'Update password' : 'Sign in'} <ArrowRight size={18} /></button>
           </form>
 
           <p className="auth-legal">Passwords must be at least 8 characters and include a letter and a number. Portal access follows your verified account role.</p>

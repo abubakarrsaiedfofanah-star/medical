@@ -6,9 +6,9 @@ import PublicFooter from '../../components/PublicFooter';
 
 type Provider = {name: string; type: string; location: string; specialty: string; image: string};
 const providers: Provider[] = [
-  {name: 'Nairobi Care Centre', type: 'Clinic', location: 'Nairobi, Kenya', specialty: 'Family medicine and outpatient care', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80'},
-  {name: 'Mara Health Pharmacy', type: 'Pharmacy', location: 'Nairobi, Kenya', specialty: 'Prescription fulfilment and refills', image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=900&q=80'},
-  {name: 'ClearPath Diagnostics', type: 'Laboratory', location: 'Mombasa, Kenya', specialty: 'Sample collection and lab results', image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80'},
+  {name: 'Nairobi Care Centre', type: 'Clinic', location: 'Nairobi, Kenya', specialty: 'Family medicine and outpatient care', image: '/images/clinic-care.svg'},
+  {name: 'Mara Health Pharmacy', type: 'Pharmacy', location: 'Nairobi, Kenya', specialty: 'Prescription fulfilment and refills', image: '/images/pharmacy-care.svg'},
+  {name: 'ClearPath Diagnostics', type: 'Laboratory', location: 'Mombasa, Kenya', specialty: 'Sample collection and lab results', image: '/images/laboratory-care.svg'},
 ];
 function portalPath(type: string){const role=type.toLowerCase(); return role === 'pharmacy' ? '/pharmacy' : `/dashboard/${role}`;}
 

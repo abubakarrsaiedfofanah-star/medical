@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title">
+  <title id="title">SAIED laboratory diagnostics and testing</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf4ff"/><stop offset="1" stop-color="#e1f3ed"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecf4"/></linearGradient></defs>
+  <rect width="900" height="560" fill="url(#bg)"/><circle cx="730" cy="100" r="140" fill="#fff" opacity=".4"/><path d="M0 438h900v122H0z" fill="#d4e8e2"/>
+  <rect x="80" y="103" width="365" height="272" rx="18" fill="#fff"/><rect x="102" y="126" width="321" height="214" rx="11" fill="#d9eff6"/><path d="M262 126v214M102 230h321" stroke="#fff" stroke-width="11"/><path d="M121 287h278" stroke="#a9d1d7" stroke-width="10"/>
+  <rect x="55" y="382" width="512" height="30" rx="15" fill="#739c99"/><path d="M100 412v36m411-36v36" stroke="#557d7b" stroke-width="15"/>
+  <g transform="translate(610 291)"><circle cy="-82" r="35" fill="#a9674c"/><path d="M-52-102c11-35 81-39 100 0" fill="#173967"/><path d="M-70 102c8-98 27-145 70-145s62 47 70 145" fill="url(#coat)" stroke="#88aab9" stroke-width="4"/><path d="m-28-28 28 45 29-45" fill="none" stroke="#18a98b" stroke-width="8"/><path d="M0 18v65" stroke="#1982a2" stroke-width="7"/><circle cy="87" r="7" fill="#1982a2"/></g>
+  <g transform="translate(734 363)" fill="#e5ffff" stroke="#08759c" stroke-width="7"><path d="M-17-95h34v47l31 52c17 29-1 61-33 61h-32c-32 0-50-32-33-61l33-52z"/><path d="M-46 10h92" fill="none" stroke="#16b68d" stroke-width="13"/></g>
+  <rect x="35" y="34" width="220" height="44" rx="22" fill="#fff" opacity=".92"/><circle cx="61" cy="56" r="9" fill="#1685c0"/><text x="82" y="62" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#174d72">LAB DIAGNOSTICS</text>
+</svg>

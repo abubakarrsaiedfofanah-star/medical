@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+  <title id="title">SAIED Healthcare Management System</title>
+  <desc id="desc">SAIED logo with the tagline Better Health. A Healthier Tomorrow and five healthcare platform benefits.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf5ff"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00a7ef"/><stop offset=".45" stop-color="#0755a8"/><stop offset="1" stop-color="#001d59"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d4aa"/><stop offset="1" stop-color="#00856e"/></linearGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#052a71"/><stop offset="1" stop-color="#04b993"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#03225e"/><stop offset=".48" stop-color="#02aee1"/><stop offset="1" stop-color="#05b877"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a9dfff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1536" height="1024" fill="url(#bg)"/>
+  <ellipse cx="280" cy="380" rx="390" ry="400" fill="url(#glow)"/>
+  <g fill="none" stroke="#c6daf4" stroke-width="5" opacity=".34">
+    <path d="m1100 10 58 100-58 100h-116l-58-100 58-100zM1352 52h132l66 115-66 115h-132l-66-115zM1370 370h116l58 100-58 100h-116l-58-100z"/>
+    <path d="m1030 110 70 0m140 0 112 57m-112 115 65 88m-65 110 84 0"/>
+  </g>
+  <g fill="#b7d1f4" opacity=".52"><path d="M1368 32h36v36h36v36h-36v36h-36v-36h-36V68h36z"/><circle cx="1100" cy="110" r="7"/><circle cx="1210" cy="110" r="7"/><circle cx="1303" cy="167" r="7"/><circle cx="1484" cy="167" r="7"/></g>
+
+  <g filter="url(#shadow)">
+    <path d="M405 578C332 519 166 390 126 282 84 169 169 91 273 111c61 12 98 53 137 102 34-70 80-112 151-111 108 2 176 96 133 198-48 114-190 222-288 293Z" fill="none" stroke="url(#blue)" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M410 214c54-83 119-125 191-111 61 12 103 58 111 115-53-34-109-31-157 1-32 21-52 50-72 84-20-38-42-67-73-89Z" fill="url(#green)" opacity=".92"/>
+    <path d="M262 199h130v65h66v149h-66v62H262v-62h-66V264h66z" fill="url(#blue)" stroke="#158cda" stroke-width="7"/>
+    <path d="M201 339h71l22-20 18 38 26-112 24 123 25-64 19 35h59" fill="none" stroke="#f7fdff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#eaf4ff" stroke="#143b70" stroke-width="5">
+      <circle cx="349" cy="438" r="19"/><circle cx="403" cy="457" r="17"/><path d="M313 503c3-35 16-51 36-51s34 16 37 51z"/><path d="M374 512c2-32 13-46 30-46s28 14 30 46z"/>
+    </g>
+    <path d="M449 477c19 18 44 15 54-4 11-20-3-36-19-33-13 2-17 14-10 22 6 7 18 5 22-2" fill="none" stroke="#153c68" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="509" cy="474" r="9" fill="#143b70"/>
+    <path d="M502 474c13 13 12 36 1 51l-16 23" fill="none" stroke="#143b70" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="478" cy="553" r="18" fill="#d9f7ff" stroke="#143b70" stroke-width="7"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="656" y="330" font-size="206" font-weight="800" letter-spacing="-12" fill="#05265f">SAIED</text>
+    <path d="M1072 180c30-57 72-76 107-77-16 37-42 63-80 74 22-22 44-34 67-39" fill="none" stroke="url(#green)" stroke-width="13" stroke-linecap="round"/>
+    <text x="660" y="405" font-size="64" font-weight="700" letter-spacing="18" fill="#068d9f">HEALTHCARE</text>
+    <path d="M672 454h38m742 0h38" stroke="#0a477d" stroke-width="5"/>
+    <text x="735" y="466" font-size="34" font-weight="700" letter-spacing="10" fill="#08295e">MANAGEMENT SYSTEM</text>
+    <rect x="691" y="502" width="754" height="76" rx="38" fill="url(#tag)"/>
+    <text x="1068" y="552" text-anchor="middle" font-size="33" font-weight="700" font-style="italic" fill="#fff">Better Health. A Healthier Tomorrow.</text>
+  </g>
+  <path d="M778 605c104-24 205-28 302-20s201 24 306 5" fill="none" stroke="url(#green)" stroke-width="6"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#092c65" text-anchor="middle">
+    <g transform="translate(235 715)"><circle r="51" fill="url(#blue)"/><path d="M-27 27V-15h17v-15h23v15h17v42z" fill="#fff"/><path d="M-7 27V7h14v20" fill="none" stroke="#0754a3" stroke-width="4"/></g>
+    <g transform="translate(506 715)"><circle r="51" fill="url(#blue)"/><circle cy="-17" r="13" fill="#fff"/><path d="M-26 28c2-22 10-32 26-32s24 10 26 32z" fill="#fff"/><path d="m-9 1 9 11 9-11" fill="none" stroke="#087fc1" stroke-width="4"/></g>
+    <g transform="translate(778 715)"><circle r="51" fill="url(#blue)"/><path d="M0-28 24-18v18c0 16-10 27-24 36C-14 27-24 16-24 0v-18z" fill="none" stroke="#fff" stroke-width="5"/><rect x="-7" y="-6" width="14" height="18" rx="4" fill="#fff"/><path d="M-3-6v-6a3 3 0 0 1 6 0v6" fill="none" stroke="#fff" stroke-width="4"/></g>
+    <g transform="translate(1050 715)"><circle r="51" fill="url(#blue)"/><path d="M-28 25 0 2l17 12 20-27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18-13h19v19" fill="none" stroke="#fff" stroke-width="6"/></g>
+    <g transform="translate(1321 715)"><circle r="51" fill="url(#blue)"/><path d="M0 29S-29 12-29-6c0-17 22-20 29-4 7-16 29-13 29 4C29 12 0 29 0 29Z" fill="#fff"/><path d="M-21 1h11l6-9 7 20 7-12h11" fill="none" stroke="#087fc1" stroke-width="4" stroke-linejoin="round"/></g>
+    <path d="M370 675v112M642 675v112M914 675v112M1186 675v112" stroke="#1586d0" stroke-width="3"/>
+    <text x="235" y="806" font-size="22" font-weight="700"><tspan x="235">Smart Hospital</tspan><tspan x="235" dy="25">Management</tspan></text>
+    <text x="506" y="806" font-size="22" font-weight="700"><tspan x="506">Easy Patient</tspan><tspan x="506" dy="25">Care</tspan></text>
+    <text x="778" y="806" font-size="22" font-weight="700"><tspan x="778">Secure &amp;</tspan><tspan x="778" dy="25">Reliable</tspan></text>
+    <text x="1050" y="806" font-size="22" font-weight="700"><tspan x="1050">Advanced</tspan><tspan x="1050" dy="25">Analytics</tspan></text>
+    <text x="1321" y="806" font-size="22" font-weight="700"><tspan x="1321">Better</tspan><tspan x="1321" dy="25">Healthcare</tspan></text>
+  </g>
+
+  <path d="M0 902c211 132 440 119 644 60 237-68 431-96 631-47 105 25 188 25 261 5v104H0z" fill="#05275f"/>
+  <path d="M0 911c222 132 441 115 650 55 235-68 437-91 640-37 99 26 177 29 246 10" fill="none" stroke="#09a9df" stroke-width="13"/>
+  <path d="M0 952c240 95 425 90 629 43 273-62 480-90 695-25 77 23 147 27 212 14" fill="none" stroke="url(#green)" stroke-width="12"/>
+</svg>

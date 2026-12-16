@@ -73,7 +73,9 @@ export const authService = {
       return (await getSupabaseUser()) as AuthUser;
     }
     if (!import.meta.env.DEV) throw new Error('Supabase authentication is required');
-    const user = {name: email.split('@')[0] || 'SAIED User', email, role};
+    const existingUser = readSession();
+    const matchingUser = existingUser?.email === email ? existingUser : null;
+    const user = {name: matchingUser?.name || email.split('@')[0] || 'SAIED User', email, role: matchingUser?.role || role};
     localStorage.setItem(SESSION_KEY, JSON.stringify(user));
     return user;
   },
