@@ -6,9 +6,9 @@ import PublicFooter from '../../components/PublicFooter';
 
 type Provider = {name: string; type: string; location: string; specialty: string; image: string};
 const providers: Provider[] = [
-  {name: 'Nairobi Care Centre', type: 'Clinic', location: 'Nairobi, Kenya', specialty: 'Family medicine and outpatient care', image: '/images/clinic-care.svg'},
-  {name: 'Mara Health Pharmacy', type: 'Pharmacy', location: 'Nairobi, Kenya', specialty: 'Prescription fulfilment and refills', image: '/images/pharmacy-care.svg'},
-  {name: 'ClearPath Diagnostics', type: 'Laboratory', location: 'Mombasa, Kenya', specialty: 'Sample collection and lab results', image: '/images/laboratory-care.svg'},
+  {name: 'Nairobi Care Centre', type: 'Clinic', location: 'Nairobi, Kenya', specialty: 'Family medicine and outpatient care', image: '/images/clinic-care.jpg'},
+  {name: 'Mara Health Pharmacy', type: 'Pharmacy', location: 'Nairobi, Kenya', specialty: 'Prescription fulfilment and refills', image: '/images/pharmacy-care.jpg'},
+  {name: 'ClearPath Diagnostics', type: 'Laboratory', location: 'Mombasa, Kenya', specialty: 'Sample collection and lab results', image: '/images/laboratory-care.jpg'},
 ];
 function portalPath(type: string){const role=type.toLowerCase(); return role === 'pharmacy' ? '/pharmacy' : `/dashboard/${role}`;}
 
