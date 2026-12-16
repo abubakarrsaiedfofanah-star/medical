@@ -77,14 +77,15 @@ export const authService = {
     localStorage.setItem(SESSION_KEY, JSON.stringify(user));
     return user;
   },
-  register: async (name: string, email: string, password: string, role: string): Promise<AuthUser> => {
+  register: async (name: string, email: string, password: string, role: string): Promise<AuthUser | null> => {
     email = normalizeEmail(email);
     validatePassword(password);
     role = normalizeRole(role);
     if (supabase) {
-      const {error} = await supabase.auth.signUp({email, password, options: {data: {full_name: name, role}}});
+      const {data, error} = await supabase.auth.signUp({email, password, options: {data: {full_name: name, requested_portal: role}}});
       if (error) throw error;
-      return (await getSupabaseUser()) as AuthUser;
+      if (!data.session) return null;
+      return getSupabaseUser();
     }
     if (!import.meta.env.DEV) throw new Error('Supabase authentication is required');
     const user = {name: name.trim() || 'SAIED User', email, role};
