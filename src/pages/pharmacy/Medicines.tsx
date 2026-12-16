@@ -1,6 +1,9 @@
-import {useMemo,useState} from 'react'; import {Plus,Search} from 'lucide-react';
 import PharmacyNav from '../../features/pharmacy/components/PharmacyNav';
-import MedicineCard from '../../features/pharmacy/components/MedicineCard';
-import {pharmacyService} from '../../features/pharmacy/services/pharmacyService';
-import {PageHead} from './Inventory';
-export default function Medicines(){const [query,setQuery]=useState(''); const [filter,setFilter]=useState('All'); const medicines=useMemo(()=>pharmacyService.getMedicines().filter(medicine=>{const matchesQuery=`${medicine.name} ${medicine.category} ${medicine.strength}`.toLowerCase().includes(query.toLowerCase().trim()); const matchesFilter=filter==='All'||medicine.status.toLowerCase()===filter.toLowerCase(); return matchesQuery&&matchesFilter}),[query,filter]); return <div className="pharmacy-shell"><PharmacyNav/><main className="pharmacy-main"><PageHead eyebrow="CATALOGUE" title="Medicines" text="Browse and manage the products in your catalogue." action="New medicine" icon={<Plus size={18}/>} destination="/pharmacy/inventory"/><div className="medicine-toolbar"><label className="search-field"><Search size={17}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search medicines"/></label><div className="filter-tabs">{[['All','All medicines'],['Low stock','Low stock'],['Out of stock','Out of stock']].map(([value,label])=><button type="button" className={filter===value?'selected':''} onClick={()=>setFilter(value)} key={value}>{label}</button>)}</div></div><div className="medicine-library">{medicines.map(medicine=><MedicineCard medicine={medicine} key={medicine.id}/>)}</div>{!medicines.length&&<div className="empty-state"><h2>No medicines found</h2><p>Try another search or stock filter.</p></div>}</main></div>}
+import PharmacyListingManager from '../../features/pharmacy/components/PharmacyListingManager';
+
+export default function Medicines() {
+  return <div className="pharmacy-shell"><PharmacyNav/><main className="pharmacy-main">
+    <header className="pharmacy-header"><div><span className="eyebrow">MEDICINE CATALOGUE</span><h1>Public medicine listings</h1><p>Manage the medicine stock patients can find at your pharmacy.</p></div></header>
+    <PharmacyListingManager/>
+  </main></div>;
+}

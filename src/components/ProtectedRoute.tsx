@@ -33,10 +33,15 @@ export default function ProtectedRoute({ children }: { children: ReactNode }) {
   const standalonePharmacy = segments[0] === 'pharmacy';
   const requestedRole = standalonePharmacy ? 'pharmacy' : segments[1];
   const requestedSection = standalonePharmacy
-    ? segments[1] || 'overview'
+    ? segments[1] === 'portal' ? segments[2] || 'overview' : segments[1] || 'overview'
     : segments[0] === 'dashboard' || segments[0] === 'portal'
       ? segments[2] || 'dashboard'
       : undefined;
+  const pharmacyManagementSections = new Set(['inventory', 'medicines']);
+  const isPharmacistInventory = user?.role === 'pharmacist'
+    && ((standalonePharmacy && pharmacyManagementSections.has(requestedSection || ''))
+      || (segments[0] === 'dashboard' && segments[1] === 'pharmacist'
+        && (pharmacyManagementSections.has(requestedSection || '') || requestedSection === 'pharmacy')));
 
   if (requestedRole && !validPortalRoles.has(requestedRole)) return <Navigate to="/" replace />;
 
@@ -46,14 +51,16 @@ export default function ProtectedRoute({ children }: { children: ReactNode }) {
     return <Navigate to="/" replace />;
   }
 
-  if (user && requestedRole && requestedRole !== user.role) {
+  if (user && requestedRole && requestedRole !== user.role && !isPharmacistInventory) {
     return <Navigate to={portalHomePath(user.role)} replace />;
   }
+
+  if (isPharmacistInventory && !standalonePharmacy) return <Navigate to="/pharmacy/medicines" replace />;
 
   if (user && requestedRole === 'pharmacy' && !standalonePharmacy) {
     const pharmacySection = requestedSection && requestedSection !== 'dashboard' ? `/${requestedSection}` : '';
     const allowedPharmacySections = new Set(['inventory', 'medicines', 'orders', 'sales']);
-    return <Navigate to={allowedPharmacySections.has(requestedSection || '') ? `/pharmacy${pharmacySection}` : '/pharmacy'} replace />;
+    return <Navigate to={allowedPharmacySections.has(requestedSection || '') ? `/pharmacy${pharmacySection}` : '/pharmacy/portal'} replace />;
   }
 
   if (user && requestedRole && requestedSection && !canAccessPortalSection(user.role, requestedSection)) {

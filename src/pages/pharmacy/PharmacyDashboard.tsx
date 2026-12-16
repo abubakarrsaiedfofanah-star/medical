@@ -1,12 +1,57 @@
-import {ArrowDownRight,ArrowUpRight,Boxes,Plus,ShoppingCart,TriangleAlert,WalletCards} from 'lucide-react';
-import {Link} from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Boxes, ExternalLink, MapPin, Pill, Plus, Store, TriangleAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import PharmacyNav from '../../features/pharmacy/components/PharmacyNav';
-import MedicineCard from '../../features/pharmacy/components/MedicineCard';
-import OrderTable from '../../features/pharmacy/components/OrderTable';
-import {pharmacyService} from '../../features/pharmacy/services/pharmacyService';
-import {inventoryService} from '../../features/pharmacy/services/inventoryService';
-import {orderService} from '../../features/pharmacy/services/orderService';
+import { supabase } from '../../lib/supabase';
 
-export default function PharmacyDashboard(){const summary=inventoryService.getSummary(); const lowStock=pharmacyService.getLowStock(); const orders=orderService.getRecent(); return <div className="pharmacy-shell"><PharmacyNav/><main className="pharmacy-main"><header className="pharmacy-header"><div><span className="eyebrow">THURSDAY, 27 AUGUST 2026</span><h1>Good morning, Amina</h1><p>Here is today’s view of your pharmacy.</p></div><Link className="red-btn" to="/pharmacy/medicines"><Plus size={18}/> Add medicine</Link></header><section className="pharmacy-stats"><Stat icon={Boxes} label="Total medicines" value={summary.products.toString()} change="6.8%"/><Stat icon={ShoppingCart} label="Open orders" value={orderService.getOpenCount().toString()} change="12.5%"/><Stat icon={WalletCards} label="Today’s sales" value="KSh 48,260" change="9.4%"/><Stat icon={TriangleAlert} label="Needs attention" value={(summary.lowStock+summary.outOfStock).toString()} change="" warning/></section><section className="pharmacy-grid"><div className="pharmacy-panel pharmacy-wide"><div className="panel-head"><div><h2>Stock alerts</h2><p>Medicines that need your attention</p></div><Link to="/pharmacy/inventory">View inventory <ArrowUpRight size={16}/></Link></div><div className="medicine-cards">{lowStock.slice(0,3).map((medicine)=><MedicineCard medicine={medicine} key={medicine.id}/>)}</div></div><div className="pharmacy-panel sales-snapshot"><div className="panel-head"><div><h2>Sales snapshot</h2><p>Last 7 days</p></div></div><strong className="sales-total">KSh 284,500</strong><span className="sales-change"><ArrowUpRight size={14}/> 15.8% vs last week</span><div className="sales-chart"><i style={{height:'46%'}}/><i style={{height:'64%'}}/><i style={{height:'52%'}}/><i style={{height:'78%'}}/><i style={{height:'69%'}}/><i style={{height:'92%'}}/><i style={{height:'84%'}}/></div><div className="chart-labels"><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span></div></div></section><section className="pharmacy-panel"><div className="panel-head"><div><h2>Recent orders</h2><p>Latest prescription orders from your pharmacy</p></div><Link to="/pharmacy/orders">View all <ArrowUpRight size={16}/></Link></div><OrderTable orders={orders}/></section><div className="pharmacy-footnote"><span><TriangleAlert size={15}/> {summary.outOfStock} medicine out of stock</span><span>Last synced just now</span></div></main></div>}
+type PharmacyAccount = { organization_id: string; organization_name: string; contact_phone: string | null; address: string | null; city: string | null };
+type PharmacyMedicine = { medicine_id: string; medicine_name: string; strength: string | null; dosage_form: string | null; quantity: number; unit_price: number; active: boolean; public_listing: boolean };
 
-function Stat({icon:Icon,label,value,change,warning}:{icon:typeof Boxes;label:string;value:string;change:string;warning?:boolean}){return <article className={`pharmacy-stat ${warning?'warning':''}`}><div className="stat-icon"><Icon size={19}/></div><span>{label}</span><strong>{value}</strong>{change?<small><ArrowDownRight size={13}/> {change} this week</small>:<small>Requires review</small>}</article>}
+export default function PharmacyDashboard() {
+  const [account, setAccount] = useState<PharmacyAccount | null>(null);
+  const [medicines, setMedicines] = useState<PharmacyMedicine[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [setupNeeded, setSetupNeeded] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadDashboard() {
+      if (!supabase) { setSetupNeeded(true); setLoading(false); return; }
+      const { data: accounts, error } = await supabase.rpc('get_my_pharmacy_accounts');
+      if (!active) return;
+      if (error || !accounts?.length) { setSetupNeeded(true); setLoading(false); return; }
+      const selected = (accounts as PharmacyAccount[])[0];
+      setAccount(selected);
+      const { data } = await supabase.rpc('get_my_pharmacy_medicines', { target_organization: selected.organization_id });
+      if (active) { setMedicines((data || []) as PharmacyMedicine[]); setLoading(false); }
+    }
+    void loadDashboard().catch(() => { if (active) { setSetupNeeded(true); setLoading(false); } });
+    return () => { active = false; };
+  }, []);
+
+  const available = medicines.filter(item => item.active && item.quantity > 0).length;
+  const published = medicines.filter(item => item.active && item.quantity > 0 && item.public_listing).length;
+  const stockUnits = medicines.reduce((total, item) => total + item.quantity, 0);
+
+  return <div className="pharmacy-shell"><PharmacyNav/><main className="pharmacy-main">
+    <header className="pharmacy-header"><div><span className="eyebrow">PHARMACY WORKSPACE</span><h1>{account?.organization_name || 'Your pharmacy'}</h1><p>Manage medicines, stock visibility and the details patients use to contact you.</p></div><Link className="red-btn" to="/pharmacy/medicines"><Plus size={18}/> Add medicine</Link></header>
+    {loading && <p role="status">Loading your pharmacy workspace…</p>}
+    {setupNeeded && !loading && <section className="pharmacy-listing-empty"><h2>Pharmacy account setup is required</h2><p>Your role is protected, but no verified pharmacy organization is linked to this account yet. Ask a SAIED administrator to verify your pharmacy and assign your account to it before adding medicines.</p></section>}
+    {account && <>
+      <section className="pharmacy-stats" aria-label="Pharmacy inventory summary">
+        <Stat icon={Boxes} label="Medicine entries" value={medicines.length}/>
+        <Stat icon={Pill} label="Available medicines" value={available}/>
+        <Stat icon={Store} label="Public listings" value={published}/>
+        <Stat icon={TriangleAlert} label="Stock units" value={stockUnits}/>
+      </section>
+      <section className="pharmacy-panel pharmacy-listing-overview"><div className="panel-head"><div><h2>Medicine visibility</h2><p>Manage which in-stock medicines patients can find.</p></div><Link to="/pharmacy/medicines">Manage medicines <ArrowUpRight size={16}/></Link></div>
+        {!medicines.length ? <p className="pharmacy-no-inventory">No medicines in this pharmacy yet. Add the first item to begin.</p> : <div className="pharmacy-listing-table">{medicines.slice(0, 6).map(item => <article key={item.medicine_id}><div><strong>{item.medicine_name}</strong><span>{[item.strength, item.dosage_form].filter(Boolean).join(' · ') || 'Medicine'} · {item.quantity} available</span></div><span className={item.public_listing && item.active && item.quantity > 0 ? 'listing-status published' : 'listing-status'}>{item.public_listing && item.active && item.quantity > 0 ? 'Public' : 'Private'}</span></article>)}</div>}
+      </section>
+      <section className="pharmacy-panel pharmacy-public-profile"><div className="panel-head"><div><h2>Patient contact details</h2><p>Shown with your public medicine listings.</p></div><Link to="/pharmacy/medicines">Edit details <ArrowUpRight size={16}/></Link></div><p>{[account.address, account.city].filter(Boolean).join(', ') || 'No location published yet.'}</p><p>{account.contact_phone || 'No public contact number yet.'}</p><Link className="public-map-link" to="/pharmacy">Open public medicine directory <ExternalLink size={15}/></Link><span className="pharmacy-location-icon"><MapPin size={16}/></span></section>
+    </>}
+  </main></div>;
+}
+
+function Stat({icon: Icon, label, value}: {icon: typeof Boxes; label: string; value: number}) {
+  return <article className="pharmacy-stat"><div className="stat-icon"><Icon size={19}/></div><span>{label}</span><strong>{value.toLocaleString()}</strong></article>;
+}

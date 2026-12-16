@@ -1,5 +1,6 @@
-import { ArrowUpRight, HeartPulse, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 const siteLinks = [
   ['Home', '/'],
@@ -15,7 +16,7 @@ const siteLinks = [
 const portalLinks = [
   ['Patient portal', '/dashboard/patient'], ['Doctor portal', '/dashboard/doctor'],
   ['Nurse portal', '/dashboard/nurse'], ['Pharmacist portal', '/dashboard/pharmacist'],
-  ['Pharmacy portal', '/pharmacy'], ['Clinic portal', '/dashboard/clinic'],
+  ['Pharmacy portal', '/pharmacy/portal'], ['Clinic portal', '/dashboard/clinic'],
   ['Hospital portal', '/dashboard/hospital'], ['Laboratory portal', '/dashboard/laboratory'],
 ];
 
@@ -25,7 +26,7 @@ export default function PublicFooter() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link className="logo" to="/">
-            <span className="logo-mark"><HeartPulse size={19} aria-hidden="true" /></span>
+            <BrandLogo size="footer" />
             <span>SAIED<small>CONNECTED CARE</small></span>
           </Link>
           <p>One secure network for better-connected healthcare across every stage of care.</p>

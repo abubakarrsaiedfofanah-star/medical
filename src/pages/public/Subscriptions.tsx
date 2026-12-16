@@ -23,7 +23,7 @@ export default function Subscriptions() {
         </div>
         <div className="pricing-grid">
           {plans.map((plan, index) => {
-            const destination = plan.role === 'pharmacy' ? '/pharmacy' : `/dashboard/${plan.role}`;
+            const destination = plan.role === 'pharmacy' ? '/pharmacy/portal' : `/dashboard/${plan.role}`;
             const registerUrl = `/auth?mode=register&role=${plan.role}&next=${encodeURIComponent(destination)}`;
             return (
               <article className={index === 2 ? 'price-card featured' : 'price-card'} key={plan.name}>

@@ -3,7 +3,7 @@ import {BarChart3, Boxes, LayoutDashboard, LogOut, PackageSearch, Pill, Shopping
 import {authService} from '../../authentication/authService';
 
 const links = [
-  {label:'Overview', path:'/pharmacy', icon:LayoutDashboard},
+  {label:'Overview', path:'/pharmacy/portal', icon:LayoutDashboard},
   {label:'Inventory', path:'/pharmacy/inventory', icon:Boxes},
   {label:'Medicines', path:'/pharmacy/medicines', icon:Pill},
   {label:'Orders', path:'/pharmacy/orders', icon:ShoppingCart},
@@ -19,7 +19,8 @@ export default function PharmacyNav(){
   const displayName=user?.name || 'Pharmacy user';
   const initials=displayName.split(/\s+/).map(part=>part[0]).join('').slice(0,2).toUpperCase();
   return <aside className="pharmacy-nav">
-    <Link to="/pharmacy" className="pharmacy-brand"><span><PackageSearch size={21}/></span><div>SAIED <small>PHARMACY</small></div></Link>
+    <Link to="/pharmacy/portal" className="pharmacy-brand"><span><PackageSearch size={21}/></span><div>SAIED <small>PHARMACY</small></div></Link>
+    <Link to="/pharmacy" className="pharmacy-directory-link">View public medicine directory</Link>
     <div className="pharmacy-nav-label">Workspace</div>
     <nav aria-label="Pharmacy workspace navigation">{links.map(({label,path,icon:Icon})=><Link className={location.pathname === path ? 'active' : ''} aria-current={location.pathname === path ? 'page' : undefined} to={path} key={path}><Icon size={18}/>{label}</Link>)}</nav>
     <div className="pharmacy-nav-footer"><div className="pharmacy-user"><span>{initials}</span><div><strong>{displayName}</strong><small>{user?.role || 'Pharmacy'}</small></div></div><button type="button" title="Sign out" aria-label="Sign out" onClick={signOut}><LogOut size={17}/></button></div>
