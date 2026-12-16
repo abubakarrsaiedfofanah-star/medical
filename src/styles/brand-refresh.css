@@ -1,0 +1,357 @@
+:root {
+  --saied-red-gradient: linear-gradient(118deg, #821518 0%, #ae1c24 56%, #d7222b 100%);
+  --saied-red-glow: rgba(255, 255, 255, .13);
+}
+
+.public-nav {
+  min-height: 82px;
+  height: 82px;
+  padding: 0 clamp(20px, 6vw, 88px);
+  gap: clamp(16px, 2.2vw, 32px);
+  background:
+    linear-gradient(135deg, transparent 78%, var(--saied-red-glow) 79%, transparent 80%),
+    var(--saied-red-gradient);
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+  box-shadow: 0 8px 26px rgba(93, 12, 16, .2);
+}
+
+.public-nav .logo {
+  flex: none;
+  gap: 10px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.public-nav .logo small {
+  color: rgba(255, 255, 255, .72);
+}
+
+.public-nav .brand-mark-header {
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .44);
+  border-radius: 12px;
+}
+
+.public-nav .public-links {
+  flex: 1;
+  justify-content: center;
+  gap: clamp(14px, 2.1vw, 28px);
+  min-width: 0;
+}
+
+.public-nav .public-links a {
+  color: rgba(255, 255, 255, .9);
+  font-size: .82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.public-nav .public-links a:hover,
+.public-nav .public-links a[aria-current='page'] {
+  color: #fff;
+}
+
+.public-nav .public-links a:after {
+  background: rgba(255, 255, 255, .88);
+}
+
+.public-nav .nav-actions {
+  flex: none;
+  gap: 7px;
+}
+
+.public-nav .ghost-btn {
+  min-height: 44px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .07);
+}
+
+.public-nav .red-btn {
+  min-height: 44px;
+  color: #a9151e;
+  border: 1px solid #fff;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.public-nav .red-btn:hover {
+  color: #861319;
+  background: #fff1f1;
+}
+
+.mobile-menu {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+  cursor: pointer;
+}
+
+.public-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 64px clamp(20px, 7vw, 100px) 22px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 17% 38%, rgba(255, 255, 255, .16), transparent 25%),
+    linear-gradient(118deg, #821518 0%, #ae1c24 56%, #d7222b 100%);
+}
+
+.public-footer:before {
+  content: '';
+  position: absolute;
+  top: -65%;
+  right: -10%;
+  width: 42%;
+  height: 180%;
+  transform: rotate(36deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .07), transparent);
+  pointer-events: none;
+}
+
+.footer-main {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(200px, 1.5fr) repeat(4, minmax(110px, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  max-width: 1320px;
+  padding-bottom: 44px;
+}
+
+.footer-brand .logo {
+  color: #fff;
+}
+
+.footer-brand .brand-mark-footer {
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .42);
+}
+
+.footer-brand .logo small,
+.footer-brand > p,
+.footer-column a,
+.footer-bottom {
+  color: rgba(255, 255, 255, .78);
+}
+
+.footer-trust {
+  color: #fff1b8;
+}
+
+.footer-column h3 {
+  color: #fff;
+}
+
+.footer-column a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  border-top-color: rgba(255, 255, 255, .24);
+}
+
+.role-metric,
+.role-activity-list > a,
+.quick-grid > a,
+.pharmacy-nav nav a,
+.pharmacy-panel a {
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.role-metric:hover,
+.role-activity-list > a:hover,
+.quick-grid > a:hover,
+.pharmacy-nav nav a:hover,
+.pharmacy-panel a:hover {
+  transform: translateY(-2px);
+}
+
+.role-dashboard,
+.pharmacy-main {
+  width: 100%;
+  min-width: 0;
+}
+
+.pharmacy-header {
+  flex-wrap: wrap;
+}
+
+.pharmacy-stats,
+.role-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .public-nav {
+    min-height: 76px;
+    height: 76px;
+    flex-wrap: nowrap;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .public-nav > .public-links,
+  .public-nav > .nav-actions {
+    display: none;
+  }
+
+  .public-nav .mobile-menu {
+    display: inline-flex;
+  }
+
+  .public-nav.nav-open {
+    height: auto;
+    min-height: 76px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .public-nav.nav-open > .public-links {
+    display: flex;
+    order: 3;
+    width: 100%;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 12px;
+  }
+
+  .public-nav.nav-open > .public-links a {
+    padding: 12px 4px;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+  }
+
+  .public-nav.nav-open > .public-links a:after {
+    display: none;
+  }
+
+  .public-nav.nav-open > .nav-actions {
+    display: flex;
+    order: 4;
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  .public-nav .mobile-menu {
+    order: 2;
+  }
+
+  .footer-main {
+    grid-template-columns: minmax(180px, 1.4fr) repeat(4, minmax(100px, 1fr));
+    gap: 25px;
+  }
+
+  .pharmacy-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 22px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-column {
+    min-width: 0;
+  }
+
+  .footer-column a {
+    line-height: 1.5;
+  }
+
+  .pharmacy-header {
+    align-items: flex-start;
+  }
+
+  .pharmacy-header .red-btn {
+    width: 100%;
+  }
+
+  .pharmacy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .role-dashboard-head {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .public-nav {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .footer-main {
+    gap: 28px 16px;
+  }
+
+  .footer-column h3 {
+    font-size: .68rem;
+  }
+
+  .footer-column a {
+    font-size: .72rem;
+  }
+
+  .footer-bottom {
+    font-size: .64rem;
+    line-height: 1.6;
+  }
+
+  .pharmacy-stats,
+  .role-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .role-dashboard-head .red-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .pharmacy-stats,
+  .role-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-metric,
+  .role-activity-list > a,
+  .quick-grid > a,
+  .pharmacy-nav nav a,
+  .pharmacy-panel a {
+    transition: none;
+  }
+}
